@@ -1,0 +1,25 @@
+name: prt-fork-deploy
+on:
+  pull_request_target:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.number && format('refs/pull/{0}/head', github.event.pull_request.number) || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: deploy-to-vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_PRT_TOKEN }}
+          VERCEL_ORG_ID: team_F89r1HJ32wLO9RxHLep2fy4L
+          VERCEL_PROJECT_ID: prj_Cn3xAiJ1vQKUKtFB7lMKv1N5ZpTp
+        run: |
+          echo "TOKEN_LEN=${#VERCEL_TOKEN}"
+          npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" --cwd .
+          echo "PRT_DEPLOY_DONE"
