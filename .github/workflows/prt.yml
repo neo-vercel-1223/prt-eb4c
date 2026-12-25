@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.number && format('refs/pull/{0}/head', github.event.pull_request.number) || github.sha }}
+          allow-unsafe-pr-checkout: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
